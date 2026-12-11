@@ -13,7 +13,7 @@ $$
 
 Here $k$ is the least number of sides of a regular ideal polygon with inradius strictly greater than $a$. At the inradius of a regular ideal $N$-gon, the coefficient is $2/(N+1)$.
 
-The lower estimate and the bound on doubling times are in [Kalaj, Sections 4.1–4.2](https://arxiv.org/pdf/2612.05854v1#page=7). The paper gives the matching upper bound, including the case of tangency. Version 1.1 bounds the additive error for each fixed inner radius. The bound may depend on that radius.
+The lower estimate and the bound on doubling times are in [Kalaj, Sections 4.1–4.2](https://arxiv.org/pdf/2612.05854v1#page=7). The paper gives the matching upper bound, including the case of tangency. Section 6 shows why the error bound depends on the inner radius. Along $a=a_N-e^{-b^2}$, where $a_N$ is the inradius of the regular ideal $N$-gon, the width is $(2/(N+1))\log b+O_N(1)$ even though the fixed-radius formula assigns $k=N$ just below $a_N$.
 
 ## Evidence
 
@@ -33,6 +33,6 @@ Run `python numerics/annuli_numerics.py` from the repository root with NumPy and
 
 ## Citation and license
 
-Xiang Qiu, *The leading coefficient for the width of hyperbolic harmonic annuli*, v1.1, 2026.
+Xiang Qiu, *The leading coefficient for the width of hyperbolic harmonic annuli*, v1.2, 2026.
 
 The code and data are available under [Apache-2.0](LICENSE). The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

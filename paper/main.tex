@@ -6,6 +6,7 @@
 \hypersetup{pdftitle={The leading coefficient for the width of hyperbolic harmonic annuli},pdfauthor={Xiang Qiu}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\HH}{\mathbb H^2}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
@@ -507,8 +508,52 @@ the bounded upper error. Equation~\eqref{lower} gives the other side.
 \end{proof}
 
 \section{Scope and remaining questions}
-The proof gives no explicit additive constant and does not address
-uniformity as \(a\) approaches a critical radius \(a_N\).
+The proof gives no explicit additive constant. Its dependence on the
+inner radius is essential even on the left of a single critical radius.
+
+\begin{proposition}
+Fix an integer \(N\ge3\) and put \(a=a(b)=a_N-e^{-b^2}\).
+For all sufficiently large \(b\), the integer in Theorem~\ref{main}
+at this radius is \(N\), yet
+\[
+ L_*(a(b),b)=\frac{2}{N+1}\log b+O_N(1).
+\]
+In particular, \(L_*(a(b),b)-(2/N)\log b\to-\infty\).
+\end{proposition}
+\begin{proof}
+Put \(\beta_*=\pi/N\), so \(\cos\beta_*=\tanh a_N\).
+Eventually \(\beta_*<\arccos(\tanh a)<\pi/(N-1)\), which gives
+the stated integer. We count \(k=N+1\) directions instead.
+For the lower bound in Section~1.1, the regular ideal \(k\)-gon
+strictly contains \(\overline B_{a_N}\). Choosing \(T_0\) for this
+fixed ball gives \eqref{lower} for every \(a\le a_N\) with the
+same constants.
+
+If the upper error were unbounded along this path as \(b\to\infty\),
+we could choose maps satisfying \eqref{contr} with \(k=N+1\).
+Sections~2 and 3 apply since \(a_N/2\le a\le a_N\) eventually.
+Indeed \(S_0(a)\ge S_0(a_N/2)>0\), the doubling bound \(B\) is
+absolute, and \(\log a\) in \eqref{pay} can be replaced by
+\(\log(a_N/2)\). Both ends still recede, \(M\to\infty\), and the
+term \(a/M\) in the normalized backward estimate tends to zero.
+Thus we may again fix \(K,D,T,H\) and then \(S\) along a subsequence.
+
+In Section~4, at most \(N\) directions would leave a gap of length
+at least \(2\beta_*\). Use \(c=\cos(\beta_*-\rho)\) as the
+coefficient of \(\cosh R\) in \(U\). Since \(M\le b\), eventually
+\[
+ 0<c-\tanh a\le \rho+e^{-b^2}\le 2\rho,\qquad \rho=e^{-DM}.
+\]
+The strict sign gives the inner collar for each map. The estimate
+at \(p_+\) becomes \(V(p_+)\le2e^{-(D-1)M}+\lambda\), still
+contradicting \(V(p_+)\ge\tanh(a_N/2)e^{-C_0M}\).
+With \(N+1\) separated directions, Section~5 again yields
+\(\mathcal D\le\sqrt{\mathcal D}+C\) with \(C\) fixed on the
+subsequence, a contradiction. Subtracting \((2/N)\log b\) now
+gives the last assertion.
+\end{proof}
+
+The general transition as \(a\) approaches \(a_N\) remains to be studied.
 Outside the thin regime of \cite[Theorem 1.2]{Kalaj}, Kalaj left
 open the exact value of \(L_*(a,b)\) at finite radii and its
 attainment \cite[p.~9]{Kalaj}. These questions remain beyond
@@ -577,7 +622,13 @@ Indeed, for \(m=T^{N-2}\) and \(\eta=\eta_s\),
 These bounds also give radiality by comparing the logarithms of
 rotated solutions, whose difference tends uniformly to zero at the
 boundary. At \(r=T(1-\epsilon)\) we use both barrier values as
-endpoint data. In all runs \(\epsilon\le10^{-3}\) and
+endpoint data. For either constant boundary value on the truncated
+disk, the ordered sub- and supersolutions \(\log\eta_T\) and
+\(\log(\eta_T+T^{N-2})\) give a solution by monotone iteration.
+Since the right-hand side of the equation for \(U\) is strictly
+increasing in \(U\), the maximum principle gives uniqueness, and
+rotation invariance then gives radiality.
+In all runs \(\epsilon\le10^{-3}\) and
 \(\eta_T(r)/T^{N-2}=[4C_N/(b(2\epsilon-\epsilon^2))]^2>7.3\)
 there. Both exact truncated solutions have \(H>q\), since
 \(w=\log(H/q)\) satisfies \(w''+w'/r=4q\sinh w\), tends to
@@ -636,7 +687,8 @@ is at most \((N-2)/(4x^{N/2})\). On the ray \(\theta=\pi/N\) of the
 entire solution only the speed \(d_0\) occurs, so its image is a
 geodesic ray segment of total length at least \(a_N\). Otherwise
 it would have a limit inside the open polygon, contrary to continuity
-of the inverse there. The two truncated speeds on any ray dominate
+of the inverse there. On any ray in the sector \(0\le\theta\le\pi/N\),
+the two speed components of each truncated solution dominate
 \((d_0\cos(N\theta/2),d_0\sin(N\theta/2))\) componentwise.
 The comparison system for this last pair has
 \(p(r)=\cosh(\int_0^r d_0(s)\,ds)\). Hence at \(T/2\) the
@@ -705,6 +757,16 @@ term, including the choice of the cross-section by excess width,
 in an external review of version 1.0. The clarifications in
 Section~1.1 and Appendix~A respond to the same review. Separate
 Codex sessions then wrote out and independently checked the argument.
+
+In an external review of version 1.1, OpenAI's ChatGPT suggested the
+example of nonuniformity near a critical radius. The clarifications
+on the truncated problems and the angular sector in Appendix~A
+respond to the same review.
+
+\medskip
+\noindent\textit{v1.2 (2026-12-11).} Section~6 gives a nonuniformity
+example. Appendix~A clarifies existence and uniqueness for the
+truncated problems and the sector of comparison.
 
 \medskip
 \noindent\textit{v1.1 (2026-12-11).} The error term is now \(O_a(1)\).
