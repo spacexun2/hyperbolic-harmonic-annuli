@@ -1,0 +1,10 @@
+N=3 b=64 a=1/4 tail^2=3/200 tail<123/1000 margin>167/1000
+N=3 b=256 a=1/4 tail^2=3/3200 tail<31/1000 margin>259/1000
+N=3 b=256 a=12/25 tail^2=3/3200 tail<31/1000 margin>29/1000
+N=3 b=1024 a=1/4 tail^2=3/51200 tail<31/1000 margin>259/1000
+N=3 b=4096 a=1/4 tail^2=3/819200 tail<31/1000 margin>259/1000
+N=4 b=256 a=1/4 tail^2=3/400 tail<87/1000 margin>463/1000
+N=4 b=256 a=7/10 tail^2=3/400 tail<87/1000 margin>13/1000
+N=4 b=1024 a=7/10 tail^2=3/6400 tail<87/1000 margin>13/1000
+N=4 b=4096 a=1/4 tail^2=3/102400 tail<87/1000 margin>463/1000
+9 triples, 27 grid rows, half-radius test passed

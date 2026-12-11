@@ -22,8 +22,8 @@
 For harmonic homeomorphisms from a Euclidean annulus
 \(\{e^{-L}<|z|<1\}\) onto a concentric annulus of geodesic radii
 \(a<b\) in the hyperbolic plane, Kalaj proved that for fixed \(a>0\)
-the supremal width \(L\) grows on the order of \(\log b\). We show
-that the leading coefficient is \(2/k\), where \(k\) is the least
+the supremal width grows on the order of \(\log b\). We prove that
+it equals \((2/k)\log b+O_a(1)\), where \(k\) is the least
 number of sides of a regular ideal polygon whose inradius strictly
 exceeds \(a\). The lower bound is already contained in Kalaj's proof.
 For the upper bound, a rescaled Hopf differential produces a band of
@@ -45,8 +45,9 @@ Here the source annulus carries its Euclidean conformal structure, so
 its conformal modulus is \(L/(2\pi)\), and we assume only interior
 \(C^2\) regularity. For fixed \(a>0\), Kalaj
 \cite[Theorem 1.3 and p.~9]{Kalaj} established logarithmic growth of
-\(L_*(a,b)\) as \(b\to\infty\) and asked for the sharp leading
-coefficient.
+\(L_*(a,b)\) as \(b\to\infty\) and left open the sharp leading
+coefficient. We determine this coefficient and bound the additive
+error for each fixed inner radius.
 
 \begin{theorem}\label{main}
 For every fixed \(a>0\), put
@@ -54,7 +55,7 @@ For every fixed \(a>0\), put
  \beta=\arccos(\tanh a),\qquad
  k=\left\lfloor\frac{\pi}{\beta}\right\rfloor+1 .
 \]
-Then \(L_*(a,b)=(2/k+o(1))\log b\) as \(b\to\infty\).
+Then \(L_*(a,b)=(2/k)\log b+O_a(1)\) as \(b\to\infty\).
 In particular, at \(a=a_N:=\arsinh(\cot(\pi/N))\), \(N\ge3\),
 the coefficient is \(2/(N+1)\).
 \end{theorem}
@@ -100,9 +101,10 @@ uniqueness of the normalized entire limit, Kalaj invokes Li
 \cite[Proposition 3.3 and Theorem 1.6(1)]{Li}. The latter gives
 uniqueness up to target isometry for a nonzero polynomial Hopf
 coefficient and nowhere vanishing \((1,0)\)-differential.
-In Kalaj's compactness argument the nonvanishing of the
-\((1,0)\)-differential follows from
-the positive lower bound on the energy density on each compact disk.
+In Kalaj's compactness argument, the nonvanishing of the
+\((1,0)\)-differential follows from the lower bound
+\(H_T\ge H_\infty>0\) for the \(\partial\)-energy density in the
+Euclidean disk coordinate, locally uniformly as \(T\to\infty\).
 In the normalized entire
 limit the complete \(\partial\)-energy metric and the polynomial
 differential give an ideal \(k\)-gon by the theorem of Han, Tam,
@@ -122,9 +124,10 @@ retains the coefficient \(2/k\).
 
 \subsection{Plan of the upper bound}
 We prove the matching upper bound for arbitrary admissible maps.
-Given a sequence violating the bound, we select in Section~2 a
-circle near the inner end but far from both boundaries whose maximum
-image radius \(M\) tends to infinity. In Section~3 a rescaled Hopf
+In Section~2 we use the excess of the width over \((2/k)\log b\)
+to select a circle far from both ends. Its maximum image radius
+\(M\) grows fast enough to offset the length spent reaching it.
+In Section~3 a rescaled Hopf
 differential yields a full band of energy density at least \(H^2M^2\)
 a bounded distance farther along, for any fixed large \(H\).
 Comparison across this band in Section~4 forces \(k\) image points
@@ -133,6 +136,8 @@ This finite exponential scale matters when \(\pi/\beta\) is an integer, since
 two directions could merge in the limit. In Section~5 the points
 lie deep in \(k\) disjoint geodesic half-planes, so a Carleman
 angular measure estimate bounds the remaining cylinder length.
+The distance functions used there vanish on the selected circle.
+This gives an endpoint estimate independent of its position.
 
 \section{Choice of a section}
 We use the flat cylinder \(0<t<L,\ \theta\in\cir\) with
@@ -166,23 +171,32 @@ of a single map. In particular, for \(0<u<v<L\),
 Indeed, the time from \(u\) to \(v\) is at most \(B\) times one
 plus the number of completed doublings starting at \(m(u)-a\).
 
-Suppose the desired upper bound for the limit superior fails. By
-the definition of the supremum there are maps with \(b,L\to\infty\)
-and
+Suppose there is no bounded additive upper error for this fixed
+\(a\). By the definition of the supremum, there are admissible
+maps with \(b\to\infty\) and excess width
 \begin{equation}\label{contr}
- \frac{\log b}{L}\le\frac{k}{2}-\eta
+ \mathcal D=L-\frac{2}{k}\log b\longrightarrow+\infty .
 \end{equation}
-for some fixed \(\eta>0\). We suppress the sequence index. Fix
-\(0<\varepsilon<\min(1/4,\eta/k)\) and \(A\varepsilon>k/2+1\).
-Choose a maximum point \(t_0\) of \(\log M(t)-At\) on
-\([\varepsilon L,3\varepsilon L]\). Comparison with the left endpoint
-gives \(A(t_0-\varepsilon L)\le\log b-\log a\), hence
-\(t_0<2\varepsilon L\) for large \(L\). Write \(M=M(t_0)\).
-The lower bound on \(m\) gives \(M\to\infty\). For
-\(0\le s\le\varepsilon L\), the point \(t_0+s\) is still in the
-maximization interval, so
+We suppress the sequence index. Put \(\sigma=\sqrt{\mathcal D}\),
+so eventually \(0<\sigma\le\sqrt L\). Fix \(A>k/2\) and extend
+\(M(t)\) continuously to \(t=L\) by \(M(L)=b\). Let \(t_0\)
+maximize \(\log M(t)-At\) on \([\sigma,L]\) and write \(M=M(t_0)\).
+Comparison with the left endpoint gives
+\begin{equation}\label{pay}
+ \log M\ge A(t_0-\sigma)+\log M(\sigma)
+             \ge A(t_0-\sigma)+\log a .
+\end{equation}
+Since \(M\le b\) and \(\log b=(k/2)(L-\mathcal D)\),
+\[
+ L-t_0\ge\left(1-\frac{k}{2A}\right)L-\sigma
+                +\frac{k}{2A}\mathcal D+\frac{\log a}{A}
+ \longrightarrow\infty.
+\]
+Also \(t_0\ge\sigma\to\infty\), and the quadratic lower bound on
+\(m\) gives \(M\to\infty\). Thus every fixed forward interval is
+eventually covered by the maximality estimate
 \begin{equation}\label{forward}
- M(t_0+s)\le M e^{As}.
+ M(t_0+s)\le M e^{As}\qquad(0\le s\le L-t_0).
 \end{equation}
 For fixed \(s>2\) and sufficiently large \(L\), the submean
 inequality on a unit disk for \(R-a\) and \eqref{back} give
@@ -440,21 +454,28 @@ zero left-endpoint value, so positive secant slopes force it to
 increase strictly and preclude a return to zero. Extending \(y_i\)
 by zero to the left therefore preserves convexity.
 
-Put \(t_1=t_0+S+2\) and \(t_2=L-1\). Eventually \(t_1<t_2\).
-Extend \(u_i^2\) by zero across the inner end, where it already
-vanishes on a collar. On the unit disk centered at its selected
-point, the submean inequality and monotonicity give
+For \(t\le t_0\), monotonicity gives \(R(t,\theta)\le M\).
+Since \(d_\gamma=DM+O(1)>M\) eventually, every \(u_i\) vanishes
+there. In particular \(y_i(t_0)=0\).
+Put \(t_1=t_0+S+2\) and \(t_2=L-1\). Since \(S\) is fixed along
+the subsequence and \(L-t_0\to\infty\), eventually \(t_1<t_2\).
+Each selected point has \(t_0<t\le t_0+S+1\), so its unit disk
+is eventually interior. The submean inequality and monotonicity give
 \[
  \pi M^2\le\int_{B_1}u_i^2\le 2y_i(t_1)^2.
 \]
 The disk spans two units in \(t\), ends by \(t_1\), and each of its
-angular chords lies in one period. Convexity gives
-\(y_i'(t_1)\ge y_i(t_1)/t_1\).
+angular chords lies in one period. Taking the secant from \(t_0\)
+in the convexity estimate yields
+\[
+ y_i'(t_1)\ge\frac{y_i(t_1)}{S+2},\qquad
+ (y_i y_i')(t_1)\ge\frac{\pi M^2}{2(S+2)} .
+\]
 At \(t_2\) we have \(y_i(t_2)\le\sqrt{2\pi}\,b\) and, by a forward
 secant of length \(1/2\), \(y_i'(t_2)\le2\sqrt{2\pi}\,b\). Hence
 \[
  \frac{(y_i y_i')(t_2)}{(y_i y_i')(t_1)}
-     \le\frac{8t_1 b^2}{M^2}.
+     \le\frac{8(S+2)b^2}{M^2}.
 \]
 Both factors are positive on this closed interval. By
 \eqref{carleman} the absolutely continuous logarithm satisfies
@@ -469,30 +490,37 @@ gives \(\sum_i 2\pi/\ell_i\ge k^2\). Integrating and summing yields
 \[
  k^2(t_2-t_1)
  \le\sum_{i=1}^k\log\frac{(y_i y_i')(t_2)}{(y_i y_i')(t_1)}
- \le 2k\log b+O_k(\log L).
+ \le 2k\log b-2k\log M+k\log(8(S+2)).
 \]
-Since \(t_2-t_1\ge(1-2\varepsilon)L-S-3\) and \(S\) is fixed along
-the subsequence, this gives
-\(\log b/L\ge k/2-k\varepsilon-o(1)\), contradicting
-\eqref{contr}. Together with \eqref{lower} this proves the theorem.
+Substituting \(t_2-t_1=L-t_0-S-3\) and using \eqref{pay}, we obtain
+\begin{align*}
+ \mathcal D
+ &\le t_0-\frac2k\log M+S+3+\frac1k\log(8(S+2))\\
+ &\le \sigma-\left(\frac{2A}{k}-1\right)(t_0-\sigma)
+      +S+3+\frac1k\log(8(S+2))-\frac2k\log a\\
+ &\le\sqrt{\mathcal D}+C .
+\end{align*}
+Here \(C\) is fixed on the chosen subsequence. Although \(S\)
+may depend on that subsequence, \(\mathcal D\) still tends to
+infinity along it by \eqref{contr}, a contradiction. This proves
+the bounded upper error. Equation~\eqref{lower} gives the other side.
 \end{proof}
 
 \section{Scope and remaining questions}
-Because the direction count is used only along a putative sequence
-violating the upper bound, the proof does not determine the shape of
-an extremizer at finite radii. Two natural questions remain open.
-First, outside the thin regime of \cite[Theorem 1.2]{Kalaj}, what is
-the exact value of \(L_*(a,b)\), and when is it attained? Second, near
-a critical radius \(a_N\), how does the remainder depend jointly on
-\(a-a_N\) and \(b\)? In particular, it would be natural to identify a
-transition scale and a uniform approximation as \(a=a(b)\) approaches
-\(a_N\) from either side.
+The proof gives no explicit additive constant and does not address
+uniformity as \(a\) approaches a critical radius \(a_N\).
+Outside the thin regime of \cite[Theorem 1.2]{Kalaj}, Kalaj left
+open the exact value of \(L_*(a,b)\) at finite radii and its
+attainment \cite[p.~9]{Kalaj}. These questions remain beyond
+the scope of the present result.
 
 \appendix
 \section{Numerical illustration of the lower construction}
 We report floating-point estimates for particular maps from
 \cite[Section 4.2]{Kalaj}. These computations have no certified
-error bounds. Let \(\ell_N(a,b)\) be the logarithmic width of
+error bounds. We have not tested a joint limit in which \(a\)
+approaches a critical radius as \(b\) grows.
+Let \(\ell_N(a,b)\) be the logarithmic width of
 \(F_T^{-1}(\{a<d(o,p)<b\})\) for Hopf differential \(z^{N-2}dz^2\).
 We use \(C_N=(24/5)\sqrt{4/3}\) and \(T=(b/(2C_N))^{2/N}\).
 Indeed, in the proof of (4.5) of that paper the Poincar\'e
@@ -517,6 +545,9 @@ is at most \((4/3)T^N\) for \(T\ge1\).
 \hline
 \end{tabular}
 \end{center}
+With exact contours and integration, the potential and flux trials
+give lower and upper estimates of the width, respectively. The
+rounded values above are numerical illustrations.
 For \(a=0.25\), the difference quotients between \(b=256\) and
 \(4096\) with respect to \(\log b\), using the mean of the two
 columns at each radius, are approximately \(0.6667\)
@@ -581,8 +612,10 @@ and the smaller inner radius with outer radius \(T\) for the flux
 column.
 
 \paragraph{Reaching the inner contour.}
-Both exact truncated solutions reach the prescribed radius before
-\(r_c=T(1-\epsilon)\). To see this, let \(H_\infty\) be the
+The energy solve ends at \(r_c=T(1-\epsilon)\), but the ray
+integration stops at \(T/2\). We show that both exact truncated
+solutions reach the prescribed radius before \(T/2\) in all
+the cases shown. Let \(H_\infty\) be the
 radial density of Kalaj's entire limit for the same \(N\).
 Applying the upper barrier on the disk of radius \(2r\) gives
 \[
@@ -598,17 +631,24 @@ and \(d_0=2\sqrt q\sinh(w_\infty/2)\). Then
 \]
 Indeed \(rw_\infty'\) increases from \(-(N-2)\) and a positive
 value would contradict boundedness of \(w_\infty\) at infinity.
-Thus the tail integral of \(d_0\) from \(r_c\) is at most
-\((N-2)/(4r_c^{N/2})\). On the ray \(\theta=\pi/N\) of the
+Thus for every \(x>0\) the tail integral of \(d_0\) from \(x\)
+is at most \((N-2)/(4x^{N/2})\). On the ray \(\theta=\pi/N\) of the
 entire solution only the speed \(d_0\) occurs, so its image is a
 geodesic ray segment of total length at least \(a_N\). Otherwise
 it would have a limit inside the open polygon, contrary to continuity
 of the inverse there. The two truncated speeds on any ray dominate
 \((d_0\cos(N\theta/2),d_0\sin(N\theta/2))\) componentwise.
 The comparison system for this last pair has
-\(p(r)=\cosh(\int_0^r d_0(s)\,ds)\). The tail bound is below
-0.044 for \(N=3\) and 0.022 for \(N=4\) in the table, so in
-both cases the distance at \(r_c\) exceeds \(a\).
+\(p(r)=\cosh(\int_0^r d_0(s)\,ds)\). Hence at \(T/2\) the
+distance is at least \(a_N\) minus
+\[
+ \frac{N-2}{4(T/2)^{N/2}}=\frac{(N-2)2^{N/2}C_N}{2b}.
+\]
+For \(N=3\) this loss is below \(0.123\) at \(b=64\), where
+only \(a=0.25\) is used, and below \(0.031\) for \(b\ge256\).
+For \(N=4\) it is below \(0.087\) in every row. Since
+\(a_3>0.54\) and \(a_4>0.80\), the distance exceeds \(a\)
+in every case.
 
 \paragraph{Capacity.}
 In log-polar coordinates \((s,\theta)\), let \(I(\theta)\) be the
@@ -659,6 +699,16 @@ separate AI sessions reviewed the mathematical argument independently
 (one focusing on the critical radii), and another session checked the
 derivation section by section. All of these reviews were performed by
 AI systems, with no human expert review or formal verification.
+
+OpenAI's ChatGPT suggested the improvement to an \(O_a(1)\) error
+term, including the choice of the cross-section by excess width,
+in an external review of version 1.0. The clarifications in
+Section~1.1 and Appendix~A respond to the same review. Separate
+Codex sessions then wrote out and independently checked the argument.
+
+\medskip
+\noindent\textit{v1.1 (2026-12-11).} The error term is now \(O_a(1)\).
+Section~1.1 and Appendix~A have been clarified.
 
 \begin{thebibliography}{9}
 \bibitem{CR} P. Collin and H. Rosenberg,

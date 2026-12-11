@@ -14,8 +14,10 @@ The recorded run used Python 3.12.10, NumPy 2.5.3 and SciPy 1.18.1. The optional
 
 ## Checks and interpretation
 
+Run `python -B numerics/check_half_radius.py` from the repository root with assertions enabled. This [rational check](check_half_radius.py) reads the 27 recorded rows, checks the barrier comparison at the energy cutoff and verifies the tail bounds at the earlier ray integration limit $T/2$. The minimum certified margin in the analytic distance estimate exceeds 0.013. [Recorded output](check_half_radius.out)
+
 - A round annulus of known width 2 gives 2 in both columns.
 - For $a=0.25$ and $b$ increasing from 256 to 4096, the slope with respect to $\log b$ is approximately 0.6667 for $N=3$ and 0.5000 for $N=4$.
 - The output reports changes under mesh refinement, interpolation checks at extra angles, axis comparisons, and the boundary value solver's residual. Rounding and library versions can affect the last digits.
 
-The two columns are floating-point estimates. Their separation does not certify the total error. Each row concerns one construction. The theorem about the supremum uses a separate analytic argument.
+The two columns are floating-point estimates. Their separation does not certify the total error. Each row concerns one construction. The theorem about the supremum uses a separate analytic argument. The examples keep the inner radius fixed and do not test a joint limit near a critical radius.
