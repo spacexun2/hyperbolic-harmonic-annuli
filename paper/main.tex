@@ -1,0 +1,674 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The leading coefficient for the width of hyperbolic harmonic annuli},pdfauthor={Xiang Qiu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cir}{\mathbb R/(2\pi\mathbb Z)}
+\newcommand{\av}{\mathop{\mathrm{avg}}\nolimits_\theta}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\title{The leading coefficient for the width of\\ hyperbolic harmonic annuli}
+\author{Xiang Qiu\\{\small Independent researcher}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For harmonic homeomorphisms onto a concentric annulus of geodesic
+radii \(a,b\) in the hyperbolic plane, Kalaj proved that the supremal
+logarithmic source width grows on the order of \(\log b\) for fixed
+\(a>0\). We show that its leading coefficient is \(2/k\), where \(k\)
+is the least number of sides of a regular ideal polygon whose inradius
+strictly exceeds \(a\). The lower bound is already in Kalaj's proof.
+For the upper bound we use a rescaled Hopf differential to find a band
+of uniformly high energy. Comparison across this band separates \(k\)
+directions even at a critical inradius. An angular measure estimate
+then bounds the length of the source cylinder.
+\end{abstract}
+
+\section{The width and its leading term}
+Let \(o\) be the origin in the hyperbolic plane of curvature \(-1\).
+For \(0<a<b\), let \(L_*(a,b)\) be the supremum of \(L>0\) for which
+there is a harmonic homeomorphism
+\[
+ h:\{z\in\C:e^{-L}<|z|<1\}\longrightarrow
+      \{p\in\HH:a<d(o,p)<b\}.
+\]
+The source has its Euclidean conformal structure. The width is \(L\),
+so the conformal modulus is \(L/(2\pi)\). Only interior \(C^2\)
+regularity is assumed. Kalaj \cite[Theorem 1.3 and p.~9]{Kalaj}
+established logarithmic growth and asked for the leading coefficient.
+
+\begin{theorem}\label{main}
+For every fixed \(a>0\), put
+\[
+ \beta=\arccos(\tanh a),\qquad
+ k=\left\lfloor\frac{\pi}{\beta}\right\rfloor+1 .
+\]
+Then \(L_*(a,b)=(2/k+o(1))\log b\) as \(b\to\infty\).
+In particular, at \(a=a_N:=\arsinh(\cot(\pi/N))\), \(N\ge3\),
+the coefficient is \(2/(N+1)\).
+\end{theorem}
+
+The coefficient is \(2/3\) for \(0<a<\log\sqrt3\), and \(1/2\) for
+\(\log\sqrt3\le a<\arsinh 1\). At the first transition the inner circle
+is tangent to all three sides of a centered regular ideal triangle.
+
+\paragraph{Evidence.}
+This is a written proof. Separate AI sessions checked the argument.
+There has been no line-by-line review by a human expert or formal
+verification. The numerical illustrations in the appendix play no
+role in the proof.
+
+\subsection{Background and the lower bound}
+Collin and Rosenberg \cite[p.~1879 and Theorem 4]{CR} constructed a
+harmonic diffeomorphism of the complex plane onto \(\HH\). As observed
+in \cite[Section 1]{Kalaj}, restriction to inverse images of annuli
+already gives divergence of the width. The quantitative lower bound
+we need is the displayed estimate immediately before the choice
+\(c(a)=1/N\) in \cite[Section 4.2, p.~9]{Kalaj}. We recall it to
+specify the strict inequality in the choice of \(N\).
+
+In the disk model, a geodesic whose ideal endpoints subtend an angle
+\(2\gamma<\pi\) at \(o\) has distance
+\(\artanh(\cos\gamma)\) from \(o\). Indeed, in hyperboloid coordinates
+the geodesic facing angle zero has equation
+\(\tanh R\cos\varphi=\cos\gamma\), where \(R,\varphi\) are polar
+coordinates about \(o\). Thus the inradius of the regular ideal
+\(N\)-gon is \(a_N\), with \(\tanh a_N=\cos(\pi/N)\). The smallest
+\(N\ge3\) with \(a<a_N\) is \(k\).
+
+Kalaj uses Wan's prescribed Hopf differential theorem
+\cite[Theorem 13]{Wan} as described in \cite[Section 4.2]{Kalaj} to
+obtain maps \(F_T:D_T\to\HH\) on disks of Euclidean radius \(T\)
+with Hopf differential \(z^{k-2}\,dz^2\). For boundary blowup and
+uniqueness of the normalized entire limit, Kalaj invokes Li
+\cite[Proposition 3.3 and Theorem 1.6(1)]{Li}. The latter gives
+uniqueness up to target isometry for a nonzero polynomial Hopf
+coefficient and nowhere vanishing \((1,0)\)-differential.
+In Kalaj's compactness argument the latter condition follows from
+the positive lower bound on the energy density on each compact disk.
+In the normalized entire
+limit the complete \(\partial\)-energy metric and the polynomial
+differential give an ideal \(k\)-gon by the theorem of Han, Tam,
+Treibergs and Wan \cite[Theorem 1.1]{HTTW}. The symmetry in Kalaj's
+construction makes it regular and centered at \(o\). Strict inclusion
+of the closed inner ball is what gives a fixed disk \(D_{T_0}\)
+containing its inverse image for all large \(T\).
+By \cite[(4.4)--(4.5)]{Kalaj}, taking \(T=(b/(2C_k))^{2/k}\) puts
+the image of \(D_{T/2}\) inside the outer ball. The resulting
+separating round annulus gives, by capacity comparison,
+\begin{equation}\label{lower}
+ L_*(a,b)\ge\log\frac{T}{2T_0}
+ =\frac{2}{k}\log b-\frac{2}{k}\log(2C_k)-\log(2T_0).
+\end{equation}
+This entire lower estimate is Kalaj's. Keeping the additive constant
+retains the coefficient \(2/k\).
+
+\subsection{Plan of the upper bound}
+We prove the matching upper bound for arbitrary admissible maps.
+If a sequence of cylinders were too long, a section near the inner
+end, still far from both boundaries, would have a maximum image
+radius \(M\) tending to infinity. We show that a bounded distance
+farther along there is a full band of energy density at least
+\(H^2M^2\), with \(H\) as large a fixed constant as needed.
+A comparison argument then forces \(k\) image points of large radius
+with directions separated by at least \(e^{-DM}\). This scale matters
+when \(\pi/\beta\) is integral. A count based only on limiting
+directions could lose a direction there. The points lie deep inside
+disjoint half-planes, so a Carleman estimate controls the remaining
+cylinder length.
+
+\section{Choice of a section}
+We use the flat cylinder \(0<t<L,\ \theta\in\cir\) with
+\(z=e^{t-L+i\theta}\). Interchanging the source ends and reflecting
+the target if necessary, we have angular degree one and matching
+inner ends. Write
+\[
+ R=d(o,h),\qquad m(t)=\av R(t,\theta),\qquad
+ M(t)=\max_\theta R(t,\theta),\qquad S_0(s)=\sinh s\cosh s .
+\]
+Here \(\av\) denotes the normalized integral over a circle.
+Properness gives uniform radial limits \(a,b\) at the two ends.
+For the lifted target angle \(\varphi\), the radial equation and
+Cauchy--Schwarz give, as in \cite[(2.1)--(2.2)]{Kalaj},
+\[
+ \Delta R=S_0(R)|\nabla\varphi|^2\ge0,\qquad
+ m''(t)\ge\big(\av (1/S_0(R))\big)^{-1}\ge S_0(a).
+\]
+In fact \(\av\varphi_\theta=1\). Convexity and \(m(t)>m(0)=a\)
+give \(m(t)\ge a+S_0(a)t^2/2\). The maximum principle between
+the inner end and each circle shows that \(M(t)\) is nondecreasing.
+
+We use the following estimate proved in \cite[Section 4.1, pp.~7--8]{Kalaj}.
+There is an absolute \(B<\infty\) such that, for every \(P>0\), an
+interval on which \(P\le m-a\le2P\) has length at most \(B\).
+It is important here that this estimate applies to each interval
+of a single map. In particular, for \(0<u<v<L\),
+\begin{equation}\label{back}
+ m(u)-a\le 2^{1-(v-u)/B}(m(v)-a).
+\end{equation}
+Indeed, the time from \(u\) to \(v\) is at most \(B\) times one
+plus the number of completed doublings starting at \(m(u)-a\).
+
+Suppose the desired upper bound for the limit superior fails. By
+the definition of the supremum there are maps with \(b,L\to\infty\)
+and
+\begin{equation}\label{contr}
+ \frac{\log b}{L}\le\frac{k}{2}-\eta
+\end{equation}
+for some fixed \(\eta>0\). We suppress the sequence index. Fix
+\(0<\varepsilon<\min(1/4,\eta/k)\) and \(A\varepsilon>k/2+1\).
+Choose a maximum point \(t_0\) of \(\log M(t)-At\) on
+\([\varepsilon L,3\varepsilon L]\). Comparison with the left endpoint
+gives \(A(t_0-\varepsilon L)\le\log b-\log a\), hence
+\(t_0<2\varepsilon L\) for large \(L\). Write \(M=M(t_0)\).
+The lower bound on \(m\) gives \(M\to\infty\). For
+\(0\le s\le\varepsilon L\), the point \(t_0+s\) is still in the
+maximization interval, so
+\begin{equation}\label{forward}
+ M(t_0+s)\le M e^{As}.
+\end{equation}
+For fixed \(s>2\) and sufficiently large \(L\), the submean
+inequality on a unit disk for \(R-a\) and \eqref{back} give
+\begin{equation}\label{reverse}
+ M(t_0-s)-a\le 4(m(t_0-s+1)-a)
+              \le 8\,2^{-(s-1)/B}M.
+\end{equation}
+The first inequality bounds the disk integral by the integral over
+a strip of length two. The constants in \eqref{reverse} are uniform
+in \(s\) whenever the indicated disks lie inside the cylinder.
+
+\section{A band of uniformly high energy}
+In the flat coordinate \(w=t+i\theta\) let
+\[
+ E=|h_t|^2+|h_\theta|^2,\qquad Q=\langle h_w,h_w\rangle ,
+ \qquad h_w=(h_t-i h_\theta)/2 ,
+\]
+where the metric is extended bilinearly. The equation
+\(\nabla_{\bar w}h_w=0\) gives holomorphicity of \(Q\). All
+differentiations below are interior ones, justified by elliptic
+bootstrapping of the harmonic map equation.
+
+\begin{lemma}\label{energy}
+For flat disks centered at \(p\) with closure in the cylinder,
+\[
+ E(p)\le C\sup_{B_2(p)}R^2,\qquad
+ E(p)\le C\big(1+\sup_{B_1(p)}|Q|\big)
+\]
+whenever the corresponding disk is available. Both constants are
+absolute.
+\end{lemma}
+\begin{proof}
+The Bochner identity for a flat source and curvature \(-1\) gives
+\[
+ \Delta E=2|\nabla dh|^2+4|h_t\wedge h_\theta|^2
+          \ge E^2-16|Q|^2.
+\]
+Indeed, commuting the covariant derivatives in the Laplacian of
+\(E\) gives the curvature contribution
+\(2\sum_{i,j}(|h_i|^2|h_j|^2-\langle h_i,h_j\rangle^2)\), while
+the derivative of the tension field vanishes. Expanding
+\(4Q=|h_t|^2-|h_\theta|^2-2i\langle h_t,h_\theta\rangle\)
+gives the claimed identity for the wedge term.
+In particular \(E\) is subharmonic. The eigenvalues of the Hessian
+of squared distance are \(2,2R\coth R\), so \(\Delta R^2\ge2E\).
+Integrate against a fixed nonnegative cutoff supported in \(B_2(p)\)
+and equal to one on \(B_1(p)\). Moving the Laplacian onto the cutoff
+bounds \(\int_{B_1(p)} E\) by \(C\sup_{B_2(p)}R^2\). The submean
+inequality proves the first estimate.
+
+For the second estimate center the unit disk at zero and maximize
+\(d^2 E\), where \(d=1-|w|^2\). If the maximum \(X\) is positive,
+then at the maximum point
+\(\Delta\log E\le8/d^2\) and
+\(|\nabla\log E|^2\le16/d^2\).
+Thus \(\Delta E\le24E/d^2\) there, giving
+\(X^2\le24X+16\sup_{B_1}|Q|^2\). Since \(E(0)\le X\), this suffices.
+\end{proof}
+
+\begin{lemma}\label{high}
+After passage to a subsequence there is a constant \(K\ge1\) with
+\(E\le K^2M^2\) on \(|t-t_0|\le1\). For each fixed \(H>0\) there
+is a fixed \(S>3\) such that, eventually on this subsequence,
+\begin{equation}\label{band}
+ E\ge H^2M^2\qquad\text{on } |t-t_0-S|\le1 .
+\end{equation}
+The constant \(K\) is independent of \(H\) and \(S\).
+\end{lemma}
+\begin{proof}
+The upper bound follows from Lemma~\ref{energy}, monotonicity of
+\(M(t)\) and \eqref{forward} for \(s=3\). The same argument on
+each fixed compact band and \(4|Q|\le E\) give locally uniform
+bounds for the translated coefficients
+\[
+ q_j(w)=Q_j(t_{0,j}+w)/M_j^2,\qquad
+ -t_{0,j}<\Re w<L_j-t_{0,j},
+\]
+where \(j\) indexes the sequence. Both ends recede to infinity.
+By normal families and a diagonal subsequence the quotients converge
+on compact sets to a periodic holomorphic function \(q(w)\).
+For each fixed \(s>4\), applying \eqref{reverse} at \(s-2\)
+before passing to the limit gives
+\[
+ \sup_\theta|q(-s+i\theta)|\le C2^{-2s/B}.
+\]
+Likewise \eqref{forward} gives
+\(\sup_\theta|q(s+i\theta)|\le C_Ae^{2As}\) for \(s\ge0\).
+In the variable \(\zeta=e^w\) the singularity at zero is removable
+with value zero, and infinity is at worst a pole. Hence
+\(q(w)=P(e^w)\) for a polynomial \(P\) with \(P(0)=0\).
+
+If \(q\) vanished identically, the second estimate of
+Lemma~\ref{energy} would give \(\sup|dh|=o(M)\) on each fixed
+translated compact band. Fix \(s\) large enough that
+\eqref{reverse} gives \(M(t_0-s)<M/2\) eventually. From a point
+attaining \(M\) on the central circle, travel back a distance \(s\)
+at fixed angle. The radius can decrease by at most \(s\,o(M)\),
+a contradiction.
+
+Thus \(P\) has positive degree. For the prescribed \(H\), choose
+\(S>3\) so large that \(4|P(e^w)|>2H^2\) everywhere on
+\(|\Re w-S|\le1\), using dominance of the leading term. Only now
+do we take the sequence index large, using uniform convergence on
+this fixed compact band modulo the period. Since \(E\ge4|Q|\),
+we obtain \eqref{band}.
+\end{proof}
+
+\section{Separation at a critical inradius}
+Angular distance in the target will always mean the shorter distance
+on the circle of directions at \(o\). We choose constants in the order
+\[
+ C_0=(2\pi(K+1)+1)\log4,\qquad
+ D>C_0+2,\qquad T>D+2,\qquad H>T+D+2.
+\]
+Here \(T\) is a threshold parameter unrelated to the disk radius
+in the lower bound. Choose \(S\) from Lemma~\ref{high} for this
+\(H\) and put \(\rho=e^{-DM}\).
+
+\begin{lemma}\label{separation}
+For all sufficiently large indices of the subsequence, among the
+points with \(0<t\le t_0+S+1\) and \(R\ge TM\) there are \(k\)
+whose target directions have pairwise angular distances at least
+\(\rho\).
+\end{lemma}
+\begin{proof}
+Suppose this fails along a further subsequence. For each map take
+a maximal \(\rho\)-separated set of directions of the indicated
+points. Its at most \(k-1\) members cover all such directions by
+arcs of radius \(\rho\). If the set is empty choose any direction
+\(\theta_*\). Otherwise take \(\theta_*\) at the midpoint of
+the largest gap, counting a full turn for a singleton. This gap
+has length at least
+\[
+ \frac{2\pi}{k-1}\ge 2\beta .
+\]
+This includes equality at a critical inradius.
+Every indicated point has angular distance at least \(\beta-\rho\)
+from \(\theta_*\).
+
+Use the hyperboloid model with coordinates
+\(h=(\cosh R,\sinh R\cos\varphi,\sinh R\sin\varphi)\).
+Harmonicity makes \(\Delta h\) normal to the hyperboloid, and
+differentiating the Lorentzian identity \(\langle h,h\rangle=-1\)
+gives \(\Delta h=Eh\). Thus
+\[
+ U=\cos(\beta-\rho)\cosh R-\sinh R\cos(\varphi-\theta_*),
+ \qquad (\Delta-E)U=0.
+\]
+We take the index large enough that \(0<\rho<\beta\).
+At each indicated point \(U\ge\cos(\beta-\rho)e^{-R}>0\).
+Elsewhere in the same range of \(t\) we have \(R<TM\) and
+\(U\ge-e^{TM}\). For each map separately,
+\(\cos(\beta-\rho)>\tanh a\) and the uniform radial limit imply
+\(U\ge0\) on a collar of its inner end.
+
+On the band \eqref{band}, put \(s=t-t_0-S\) and
+\[
+ W(s)= e^{TM}\frac{\cosh(HMs)}{\cosh(HM)} .
+\]
+Then \((\Delta-E)W\le0\) and \(U+W\ge0\) on both ends of the band.
+The minimum principle gives \(U\ge-\lambda\) on its middle circle,
+where \(\lambda=2e^{-(H-T)M}\). Since
+\((\Delta-E)(U+\lambda)=-E\lambda\le0\), a second comparison gives
+\begin{equation}\label{small}
+ U\ge-\lambda\qquad(0<t\le t_0+S).
+\end{equation}
+For this comparison we cut off inside the inner collar and send
+the cutoff to zero for the given map. No collar uniform in the
+sequence index is required.
+
+On the central band \(|t-t_0|<1\), solve \((\Delta-E)V=0\)
+with \(V=U+\lambda\) at both ends and periodic angular coordinate.
+Existence follows by minimizing \(\int(|\nabla V|^2+EV^2)\) with
+these boundary data, using the zero-trace Poincar\'e inequality
+and elliptic regularity. By \eqref{small} and comparison for \(V-U\),
+we have \(V\ge0\) and \(0\le V-U\le\lambda\).
+The image of the circle \(t=t_0\) winds once around \(o\).
+At a point \(p_-\) facing away from \(\theta_*\) we have
+\(V(p_-)\ge\tanh a\). At a point \(p_+\) facing \(\theta_*\),
+\begin{equation}\label{tiny}
+ V(p_+)\le \big(\cos(\beta-\rho)-\tanh a\big)\cosh M+\lambda
+          \le e^{-(D-1)M}+\lambda .
+\end{equation}
+
+For comparison, put \(r=1/((K+1)M)\). In a disk of radius \(r\)
+centered at any \(p\) on this circle let \(v\) be the harmonic
+extension of the boundary values of \(V\). Then \(0\le V\le v\).
+The Green kernel at the center is \((2\pi)^{-1}\log(r/|w-p|)\).
+Since \(-\Delta(v-V)=EV\), circular averaging of \(v\) gives
+\[
+ v(p)-V(p)\le K^2 M^2\,v(p)r^2/4\le v(p)/4.
+\]
+The Poisson kernel bound on the half disk gives
+\(V\le v\le3v(p)\le4V(p)\). The shorter arc in the source from
+\(p_+\) to \(p_-\) takes at most \(2\pi(K+1)M+1\) steps of
+length at most \(r/2\). Hence \(V(p_+)\ge(\tanh a)e^{-C_0M}\)
+for \(M\ge1\). This contradicts \eqref{tiny} as \(M\to\infty\),
+since \(D-1\) and \(H-T\) both exceed \(C_0\).
+\end{proof}
+
+\section{Angular measure and the remaining length}
+The last step uses the differential method of Carleman in the
+Denjoy--Carleman--Ahlfors theorem. For a classical use of the
+squared angular integral and the logarithmic derivative see Dinghas
+\cite[pp.~217--219, (2.3) and (3.5)--(3.6)]{Dinghas}.
+For the sum over disjoint angular sets see also Eremenko
+\cite[Section 11, pp.~29--30]{Eremenko}. We give the finite-cylinder
+argument, including its endpoint terms.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Continue under \eqref{contr}. For the \(k\) directions of
+Lemma~\ref{separation}, take the outward geodesic half-planes whose
+ideal arcs are centered in these directions with half-angle
+\(\gamma=\rho/3\). They are disjoint since each lies in the
+corresponding sector and \(2\gamma<\rho\). Each bounding geodesic
+has distance
+\[
+ d_\gamma=\artanh(\cos\gamma)=\log\cot(\gamma/2)=DM+O(1)
+\]
+from \(o\). Write \(s_i\) for signed distance to the \(i\)-th
+geodesic, positive on the outward side, composed with \(h\).
+Let \(u_i=\max(s_i,0)\). The Fermi metric \(ds^2+\cosh^2s\,dx^2\)
+gives \(\operatorname{Hess}s=\tanh s\,(g-ds^2)\) in the target.
+Thus the positive part is convex and \(u_i\) is subharmonic.
+It vanishes on an inner collar since \(d_\gamma>a\) for large
+indices, and \(u_i\le R\le b\). At the selected point in its
+central direction, \(u_i=R-d_\gamma\ge TM-d_\gamma\ge M\).
+
+Set
+\[
+ y_i(t)=\left(\int_0^{2\pi}u_i^2\,d\theta\right)^{1/2},\qquad
+ \ell_i(t)=|\{\theta:u_i(t,\theta)>0\}|.
+\]
+The square of the positive part is locally \(C^{1,1}\), with no
+interface measure in its weak second derivative. Almost everywhere
+\[
+ \tfrac12\Delta u_i^2=|\nabla u_i|^2+u_i\Delta s_i
+                  \ge |\nabla u_i|^2 .
+\]
+On \(y_i>0\), the function \(y_i\) is locally \(C^{1,1}\).
+Integration around the circle eliminates the angular second derivative.
+Using \((y_i')^2\le\int|\partial_t u_i|^2\,d\theta\), we obtain
+\begin{equation}\label{carleman}
+ y_i y_i''\ge\int|\partial_\theta u_i|^2\,d\theta
+              \ge \frac{\pi^2}{\ell_i^2}y_i^2
+ \quad\text{almost everywhere on }\{y_i>0\}.
+\end{equation}
+Indeed each circle has a point facing away from the half-plane.
+On every component of the positive angular set the function has
+zero endpoint values and the interval length is at most \(\ell_i\).
+Summing the one-dimensional Dirichlet inequalities proves the last
+bound. On each component of \(\{t:y_i(t)>0\}\), the function \(y_i\)
+is convex with zero left endpoint value. Positive secant slopes force strict increase and
+preclude a return to zero. Extension by zero to the left is convex.
+
+Put \(t_1=t_0+S+2\) and \(t_2=L-1\). Eventually \(t_1<t_2\).
+Extend \(u_i^2\) by zero across the inner end, where it already
+vanishes on a collar. On the unit disk centered at its selected
+point, the submean inequality and monotonicity give
+\[
+ \pi M^2\le\int_{B_1}u_i^2\le 2y_i(t_1)^2.
+\]
+The disk spans two units in \(t\), ends by \(t_1\), and each of its
+angular chords lies in one period. Convexity gives
+\(y_i'(t_1)\ge y_i(t_1)/t_1\).
+At \(t_2\) we have \(y_i(t_2)\le\sqrt{2\pi}\,b\) and, by a forward
+secant of length \(1/2\), \(y_i'(t_2)\le2\sqrt{2\pi}\,b\). Hence
+\[
+ \frac{(y_i y_i')(t_2)}{(y_i y_i')(t_1)}
+     \le\frac{8t_1 b^2}{M^2}.
+\]
+Both factors are positive on this closed interval. By
+\eqref{carleman} the absolutely continuous logarithm satisfies
+\[
+ \big(\log(y_i y_i')\big)'=
+ \frac{y_i'}{y_i}+\frac{y_i''}{y_i'}
+ \ge 2\sqrt{\frac{y_i''}{y_i}}\ge\frac{2\pi}{\ell_i}
+ \quad\text{almost everywhere}.
+\]
+Disjointness gives \(\sum_i\ell_i\le2\pi\), so Cauchy--Schwarz
+gives \(\sum_i 2\pi/\ell_i\ge k^2\). Integrating and summing yields
+\[
+ k^2(t_2-t_1)
+ \le\sum_{i=1}^k\log\frac{(y_i y_i')(t_2)}{(y_i y_i')(t_1)}
+ \le 2k\log b+O_k(\log L).
+\]
+Since \(t_2-t_1\ge(1-2\varepsilon)L-S-3\) and \(S\) is fixed along
+the subsequence, this gives
+\(\log b/L\ge k/2-k\varepsilon-o(1)\), contradicting
+\eqref{contr}. Together with \eqref{lower} this proves the theorem.
+\end{proof}
+
+\section{Scope and remaining questions}
+The direction count was needed only along a putative sequence
+violating the upper bound. The argument does not prescribe the
+shape of an extremizer at finite radii. Outside the thin regime
+of \cite[Theorem 1.2]{Kalaj}, what is the exact value of
+\(L_*(a,b)\), and when is it attained? At a transition \(a_N\),
+how does the error depend on \(a-a_N\) and \(b\)? In particular,
+one can ask for a transition scale and an approximation with a
+uniform remainder when \(a=a(b)\) approaches \(a_N\) from either side.
+
+\appendix
+\section{Numerical illustration of the lower construction}
+We report floating-point estimates for particular maps from
+\cite[Section 4.2]{Kalaj}. These computations have no certified
+error bounds. Let \(\ell_N(a,b)\) be the logarithmic width of
+\(F_T^{-1}(\{a<d(o,p)<b\})\) for Hopf differential \(z^{N-2}dz^2\).
+We use \(C_N=(24/5)\sqrt{4/3}\) and \(T=(b/(2C_N))^{2/N}\).
+Indeed, in the proof of (4.5) of that paper the Poincar\'e
+length density of \(D_{3T/4}\) is bounded on
+\(D_{T/2}\) by \(24/(5T)\). The multiplier for the density squared
+is at most \((4/3)T^N\) for \(T\ge1\).
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+\(a\)&\(b\)&\(N\)&Potential estimate&Flux estimate\\
+\hline
+0.25&64&3&2.424993&2.425043\\
+0.25&256&3&3.341939&3.342035\\
+0.25&1024&3&4.266105&4.266257\\
+0.25&4096&3&5.190265&5.190485\\
+0.25&256&4&2.914503&2.914506\\
+0.25&4096&4&4.300796&4.300801\\
+0.48&256&3&2.425997&2.428754\\
+0.70&256&4&1.822786&1.822942\\
+0.70&1024&4&2.515865&2.516143\\
+\hline
+\end{tabular}
+\end{center}
+For \(a=0.25\), the difference quotients between \(b=256\) and
+\(4096\) with respect to \(\log b\), using the mean of the two
+columns at each radius, are approximately \(0.6667\)
+for \(N=3\) and \(0.5000\) for \(N=4\). These slopes concern the
+chosen maps. They cannot supply a bound on competing maps.
+
+\paragraph{Method.}
+Write \(q=r^{N-2}\) and \(H\) for the radial \(\partial\)-energy
+density. We solve the radial form of \cite[(4.3)]{Kalaj},
+\[
+ U''+r^{-1}U'=2(e^U-q^2 e^{-U}),\qquad U=\log H,\quad U'(0)=0.
+\]
+With \(\eta_T=(2T/(T^2-r^2))^2\), comparison gives
+\(\eta_T\le H\le\eta_T+T^{N-2}\). For the lower barrier use
+\(\eta_s\) with \(s>T\) and the boundary blowup of \(H\).
+For the upper barrier use \(\eta_s+T^{N-2}\) with \(s<T\)
+and let \(s\) increase to \(T\). The differential inequalities
+follow from \(\Delta\log\eta_s=2\eta_s\),
+\(|\nabla\log\eta_s|^2\le4\eta_s\), and \(q\le T^{N-2}\).
+Indeed, for \(m=T^{N-2}\) and \(\eta=\eta_s\),
+\[
+ \Delta\log(\eta+m)\le
+ \frac{2\eta^2}{\eta+m}+\frac{4m\eta^2}{(\eta+m)^2}
+ \le 2\left(\eta+m-\frac{q^2}{\eta+m}\right).
+\]
+These bounds also give radiality by comparing the logarithms of
+rotated solutions, whose difference tends uniformly to zero at the
+boundary. At \(r=T(1-\epsilon)\) we use both barrier values as
+endpoint data. In all runs \(\epsilon\le10^{-3}\) and
+\(\eta_T(r)/T^{N-2}=[4C_N/(b(2\epsilon-\epsilon^2))]^2>7.3\)
+there. Both exact truncated solutions have \(H>q\), since
+\(w=\log(H/q)\) satisfies \(w''+w'/r=4q\sinh w\), tends to
+infinity at zero and has positive outer value.
+
+Use the natural coordinate \((2/N)z^{N/2}\). The two metric
+scale factors are \(2\cosh(w/2)\) and \(2\sinh(w/2)\). The orthonormal
+frame is parallel along rays since \(w\) is radial and the connection
+form in coordinates \(\xi+i\nu\) is, up to sign,
+\((w_\xi\,d\nu-w_\nu\,d\xi)/2\).
+For fixed \(\theta\in[0,\pi/N]\), set
+\[
+ u=(\sqrt H+q/\sqrt H)\cos(N\theta/2),\qquad
+ v=(\sqrt H-q/\sqrt H)\sin(N\theta/2).
+\]
+Developing a ray in the hyperboloid model gives the time
+components \(p,e,f\) of the position and the two frame vectors
+by \(p'=ue+vf,\ e'=up,\ f'=vp\), starting at \((1,0,0)\).
+We locate the inner contour at \(p=\cosh a\). The outer contour
+lies between \((1-10^{-8})T\) and \(T\) in radius, since at
+\(\sigma=1-10^{-8}\) the radial length to \(\sigma T\) is at most
+\(4\artanh\sigma+2\sigma T^{N/2}<b\) for the cases shown.
+
+The endpoint data for the energy solve are imposed at a different
+radius from the outer circle used in the capacity computation.
+In the sector \(0\le\theta\le\omega=\pi/N\) both ray speeds
+are nonnegative and nondecreasing in \(H>q\). Comparison for
+the linear system with nonnegative off-diagonal coefficients gives
+the larger inner radius for the lower endpoint data. We use that
+contour with outer radius \(\sigma T\) for the potential column,
+and the smaller inner radius with outer radius \(T\) for the flux
+column.
+
+\paragraph{Reaching the inner contour.}
+Both exact truncated solutions reach the prescribed radius before
+\(r_c=T(1-\epsilon)\). To see this, let \(H_\infty\) be the
+radial density of Kalaj's entire limit for the same \(N\).
+Applying the upper barrier on the disk of radius \(2r\) gives
+\[
+ H_\infty(r)\le 16/(9r^2)+(2r)^{N-2}.
+\]
+For \(N=3,4\) and \(r_c>1\) this is less at \(r_c\) than
+\(7.3T^{N-2}\), so both truncated solutions dominate
+\(H_\infty\) by comparison. Put \(w_\infty=\log(H_\infty/q)\)
+and \(d_0=2\sqrt q\sinh(w_\infty/2)\). Then
+\[
+ (rw_\infty')'=4rq\sinh w_\infty\ge4r^{N/2}d_0,\qquad
+ -(N-2)\le rw_\infty'\le0 .
+\]
+Indeed \(rw_\infty'\) increases from \(-(N-2)\) and a positive
+value would contradict boundedness of \(w_\infty\) at infinity.
+Thus the tail integral of \(d_0\) from \(r_c\) is at most
+\((N-2)/(4r_c^{N/2})\). On the ray \(\theta=\pi/N\) of the
+entire solution only the speed \(d_0\) occurs, so its image is a
+geodesic ray segment of total length at least \(a_N\). Otherwise
+it would have a limit inside the open polygon, contrary to continuity
+of the inverse there. The two truncated speeds on any ray dominate
+\((d_0\cos(N\theta/2),d_0\sin(N\theta/2))\) componentwise.
+The comparison system for this last pair has
+\(p(r)=\cosh(\int_0^r d_0(s)\,ds)\). The tail bound is below
+0.044 for \(N=3\) and 0.022 for \(N=4\) in the table, so in
+both cases the distance at \(r_c\) exceeds \(a\).
+
+\paragraph{Capacity.}
+In log-polar coordinates \((s,\theta)\), let \(I(\theta)\) be the
+cubic spline through the log inner radii with zero end slopes,
+and \(O\) the log outer radius. Write \(s=I+x(O-I)\) with
+\(0\le x\le1\). For either trial function \(f\) on this rectangle
+the Dirichlet energy is
+\[
+ \int_0^\omega\!\int_0^1
+ \left(\frac{f_x^2}{d}
+ +d\left(f_\theta-\frac{(1-x)I'}{d}f_x\right)^2\right)dx\,d\theta,
+ \qquad d=O-I.
+\]
+The potential takes values \(1,0\) at \(x=0,1\). The stream
+function \(\psi\) takes values \(0,\omega\) at the two angular
+sides. In physical log-polar coordinates its rotated gradient
+\((\psi_\theta,-\psi_s)\) has zero divergence in distributions,
+zero normal flux through those sides and total flux \(\omega\)
+across each separating arc. This remains true for continuous
+piecewise bilinear trials pulled back from the rectangle.
+By reflection, the sector capacity is \(\omega\) divided by
+the width. With potential and stream energies \(E_p,E_f\),
+the two trial estimates are \(\omega/E_p\) and \(E_f/\omega\),
+respectively, by the Dirichlet principle and Cauchy--Schwarz.
+
+For the displayed values we used \(\epsilon=10^{-4}\), a radial
+collocation tolerance of \(2\cdot10^{-10}\), 49 equally spaced
+contour angles and an \(80\times96\) grid. We assembled the
+bilinear systems by two-point Gauss quadrature in each variable
+and evaluated the energies with four points in each. The boundary
+value solve, contour interpolation and quadrature all contribute
+numerical error. The difference of the columns is not an error bound.
+
+For \(a=0.25\), \(b=4096\) and \(N=3\), two coarser runs gave
+the pairs \((5.188538,5.191822)\) and \((5.189907,5.190773)\).
+They used 13 and 25 angles, grids of \(20\times24\) and \(40\times48\),
+cutoffs \(10^{-3}\) and \(3\cdot10^{-4}\), and tolerances
+\(10^{-6}\) and \(10^{-8}\), respectively. A round annulus of known
+width 2 gave 2 to twelve decimal places in both columns.
+
+\paragraph{Use of AI tools.}
+Xiang Qiu directed the work and takes responsibility for the claims
+and citations. Anthropic's Claude Code selected the question from
+recent preprints. OpenAI Codex sessions using Sol and Astra developed
+and wrote the proof. Two fresh sessions reviewed the mathematical
+argument independently, one focusing on the critical radii.
+Claude Code checked the derivation section by section. Codex also
+prepared and checked the numerical illustration. These checks are
+AI-assisted checks, with no human expert review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{CR} P. Collin and H. Rosenberg,
+Construction of harmonic diffeomorphisms and minimal graphs,
+\emph{Ann. of Math.} (2) \textbf{172} (2010), 1879--1906.
+\href{https://doi.org/10.4007/annals.2010.172.1879}{doi:10.4007/annals.2010.172.1879}.
+\bibitem{Dinghas} A. Dinghas,
+Sur une g\'en\'eralisation du th\'eor\`eme de Denjoy--Carleman--Ahlfors,
+\emph{Bull. Soc. Math. France} \textbf{64} (1936), 216--219.
+\href{https://doi.org/10.24033/bsmf.1256}{doi:10.24033/bsmf.1256}.
+\bibitem{Eremenko} A. Eremenko, \emph{Topics in entire functions},
+Kent lectures, preliminary version, 15 March 2015.
+\href{https://www.math.purdue.edu/~eremenko/dvi/kent.pdf}{Lecture notes}.
+\bibitem{HTTW} Z.-C. Han, L.-F. Tam, A. Treibergs and T. Wan,
+Harmonic maps from the complex plane into surfaces with nonpositive curvature,
+\emph{Comm. Anal. Geom.} \textbf{3} (1995), 85--114.
+\href{https://doi.org/10.4310/CAG.1995.v3.n1.a3}{doi:10.4310/CAG.1995.v3.n1.a3}.
+\bibitem{Kalaj} D. Kalaj, Sharp width bounds for hyperbolic harmonic annuli,
+\href{https://arxiv.org/abs/2612.05854v1}{arXiv:2612.05854v1} (2026).
+\bibitem{Li} Q. Li, On the uniqueness of vortex equations and its
+geometric applications,
+\href{https://arxiv.org/abs/1710.10729v1}{arXiv:1710.10729v1} (2017).
+\bibitem{Wan} T. Y. H. Wan, Constant mean curvature surface, harmonic maps,
+and universal Teichm\"uller space,
+\emph{J. Differential Geom.} \textbf{35} (1992), 643--657.
+\href{https://doi.org/10.4310/jdg/1214448260}{doi:10.4310/jdg/1214448260}.
+\end{thebibliography}
+\end{document}
